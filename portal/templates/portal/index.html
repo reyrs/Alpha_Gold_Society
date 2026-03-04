@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Gold Society — Design Preview</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --obsidian: #0A0A0A;
+      --charcoal: #111111;
+      --dark-card: #141414;
+      --border: rgba(201, 168, 76, 0.2);
+      --text-muted: rgba(255, 255, 255, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--obsidian);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 4rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-emblem {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      transform: rotate(45deg);
+      position: relative;
+    }
+
+    .logo-emblem span {
+      transform: rotate(-45deg);
+    }
+
+    .logo-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .logo-text small {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    nav ul a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem !important;
+      letter-spacing: 2px !important;
+      transition: all 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--obsidian) !important;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 40% at 20% 80%, rgba(201, 168, 76, 0.04) 0%, transparent 60%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      opacity: 0.08;
+      background:
+        repeating-linear-gradient(90deg, var(--gold) 0px, transparent 1px, transparent 60px);
+    }
+
+    .hero-circle {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-circle::before {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .hero-circle::after {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px dashed rgba(201, 168, 76, 0.12);
+    }
+
+    .hero-chart-mock {
+      width: 200px;
+      height: 120px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-chart-mock svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      background: rgba(201, 168, 76, 0.05);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.5);
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero h1 strong {
+      font-weight: 700;
+      display: block;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      max-width: 440px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--obsidian);
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201, 168, 76, 0.3);
+    }
+
+    .btn-ghost {
+      padding: 1rem 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      background: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 4rem;
+      left: 4rem;
+      display: flex;
+      gap: 3rem;
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* DIVIDER */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.3;
+      margin: 0 4rem;
+    }
+
+    /* SECTION */
+    section {
+      padding: 6rem 4rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      height: 1px;
+      width: 40px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      max-width: 600px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    /* ANALYSTS GRID */
+    .analysts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      margin-top: 3rem;
+      background: var(--border);
+    }
+
+    .analyst-card {
+      background: var(--charcoal);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+
+    .analyst-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .analyst-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .analyst-card:hover {
+      background: #181818;
+    }
+
+    .analyst-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: linear-gradient(135deg, var(--gold-dark), #2a1f00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .analyst-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .analyst-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .analyst-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .analyst-metrics {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .metric {}
+
+    .metric-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+    }
+
+    .metric-val.green {
+      color: #4CAF82;
+    }
+
+    .metric-key {
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-desc {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* VIP CTA */
+    .vip-cta {
+      background: linear-gradient(135deg, #0f0d07 0%, #1a1400 50%, #0f0d07 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 6rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-cta::before {
+      content: 'α';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30rem;
+      color: rgba(201, 168, 76, 0.02);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .vip-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .vip-cta p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    /* TELEGRAM BOT SECTION */
+    .telegram-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .bot-preview {
+      background: #1a1a2e;
+      border: 1px solid rgba(0, 120, 255, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    /* TESTIMONIALS */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      border-radius: 8px;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: rgba(201, 168, 76, 0.1);
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--obsidian);
+      font-family: 'Cinzel', serif;
+    }
+
+    .author-info h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    body.light-mode .testimonial-card {
+      background: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .bot-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 1rem;
+    }
+
+    .bot-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0088cc, #0051aa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .bot-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .bot-status {
+      font-size: 0.65rem;
+      color: #4CAF82;
+    }
+
+    .chat-bubble {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 0 12px 12px 12px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 85%;
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .chat-bubble:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .chat-bubble:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .chat-bubble:nth-child(3) {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-bubble .signal-gold {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .chat-bubble .signal-green {
+      color: #4CAF82;
+    }
+
+    .chat-bubble .signal-red {
+      color: #f44336;
+    }
+
+    .chat-bubble.user-bubble {
+      margin-left: auto;
+      background: rgba(201, 168, 76, 0.1);
+      border-radius: 12px 0 12px 12px;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .footer-legal {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.2);
+      max-width: 400px;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* PAGE LABEL */
+    .preview-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      color: var(--obsidian);
+      text-align: center;
+      padding: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      z-index: 999;
+    }
+
+    nav {
+      top: 1.8rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding: 0 1.5rem;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-desc {
+        margin: 0 auto 3rem;
+      }
+
+      .hero-actions {
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+      }
+
+      .hero-actions a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-circle {
+        display: none;
+      }
+
+      .hero-stats {
+        position: static;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 3rem;
+        transform: none;
+      }
+
+      section,
+      .vip-cta {
+        padding: 3rem 1.5rem !important;
+        /* Override all inline 6rem/4rem padding */
+      }
+
+      /* Force all grids to 1 column on mobile */
+      .analysts-grid,
+      .features-grid,
+      .telegram-section,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    /* =========================================
+       LIGHT MODE OVERRIDES 
+       ========================================= */
+    body.light-mode {
+      --obsidian: #FDFBF7;
+      /* Warna latar krem/putih lembut yang enak di mata */
+      --charcoal: #FFFFFF;
+      --dark-card: #FFFFFF;
+      --text-muted: #666666;
+      /* Teks abu-abu yang lebih lembut */
+      --border: rgba(201, 168, 76, 0.25);
+      background: var(--obsidian);
+      color: #2C2C2C;
+      /* Bukan hitam pekat, agar tidak silau */
+    }
+
+    body.light-mode h1,
+    body.light-mode h2,
+    body.light-mode h3,
+    body.light-mode .section-title,
+    body.light-mode .analyst-name,
+    body.light-mode .hero-desc,
+    body.light-mode .feature-title,
+    body.light-mode .bot-name {
+      color: #1A1A1A;
+    }
+
+    body.light-mode nav {
+      background: rgba(253, 251, 247, 0.95);
+    }
+
+    body.light-mode input,
+    body.light-mode select {
+      background: #FFFFFF !important;
+      color: #2C2C2C !important;
+      border: 1px solid rgba(201, 168, 76, 0.4) !important;
+    }
+
+    body.light-mode .chat-bubble {
+      color: #2C2C2C;
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    body.light-mode .chat-bubble.user-bubble {
+      background: rgba(201, 168, 76, 0.15);
+    }
+
+    body.light-mode .bot-preview {
+      background: #FFFFFF;
+      border-color: rgba(201, 168, 76, 0.3);
+    }
+
+    body.light-mode .stat-num {
+      color: var(--gold-dark);
+    }
+
+    /* HERO ANIMATION */
+    .hero-animate {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroFadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .hero-animate.delay-1 {
+      animation-delay: 0.1s;
+    }
+
+    .hero-animate.delay-2 {
+      animation-delay: 0.4s;
+    }
+
+    .hero-animate.delay-3 {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast-notification {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: rgba(20, 20, 20, 0.95);
+      border: 1px solid var(--gold);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      z-index: 9999;
+      transform: translateX(-150%);
+      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast-notification.show {
+      transform: translateX(0);
+    }
+
+    .toast-icon {
+      font-size: 1.5rem;
+    }
+
+    .toast-content strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .toast-content p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.75rem;
+      margin: 0;
+    }
+
+    body.light-mode .toast-notification {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    body.light-mode .toast-content p {
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-emblem"><span>AG</span></div>
+      <div class="logo-text">
+        Alpha Gold Society
+        <small>VIP Trading Community</small>
+      </div>
+    </div>
+    <ul>
+      <li><a href="#analysts">Analis</a></li>
+      <li><a href="#features">Fitur</a></li>
+      <li><a href="#bot">Bot AI</a></li>
+      <li><a href="#" id="theme-toggle"
+          style="font-size: 1.2rem; text-decoration: none; display: flex; align-items: center;" title="Ubah Tema">🌓</a>
+      </li>
+      <li><a href="#register" class="nav-cta">Gabung VIP</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <div class="hero-circle">
+      <div class="hero-chart-mock">
+        <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="0,100 30,80 60,90 90,50 120,60 150,20 180,30 200,10" stroke="#C9A84C" stroke-width="2"
+            fill="none" opacity="0.8" />
+          <polyline points="0,100 30,80 60,90 90,50 120,60 150,20 180,30 200,10 200,120 0,120" fill="url(#grad)"
+            opacity="0.15" />
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C9A84C" />
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="10" r="4" fill="#C9A84C" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Mitra Resmi PT Midtou Aryacom Futures</div>
+
+      <h1>
+        <span class="hero-animate delay-1">Komunitas Trading</span><br>
+        <span class="hero-animate delay-2"><em>Paling Eksklusif</em></span><br>
+        <span class="hero-animate delay-3"><strong>di Indonesia.</strong></span>
+      </h1>
+
+      <p class="hero-desc">
+        Bergabunglah dengan para trader elite yang dipandu analis berpengalaman.
+        Akses sinyal emas presisi tinggi, analisis pasar real-time,
+        dan bot AI eksklusif kami.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#register" class="btn-primary">Daftar Sekarang</a>
+        <a href="#features" class="btn-ghost">Pelajari Lebih Lanjut →</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Member VIP</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">Win Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Analis Expert</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <section id="live-chart" style="padding: 4rem; background: var(--obsidian); border-top: 1px solid var(--border);">
+    <div class="section-label" style="justify-content: center; margin-bottom: 1rem;">Market Analysis</div>
+    <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Live <em
+        style="color: var(--gold-light); font-style: italic;">XAU/USD</em> Chart</h2>
+
+    <div
+      style="max-width: 1000px; margin: 0 auto; height: 500px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(201,168,76,0.05);">
+      <div class="tradingview-widget-container" style="height: 100%; width: 100%;">
+        <div id="tradingview_xauusd" style="height: calc(100% - 32px); width: 100%;"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+        <script type="text/javascript">
+          new TradingView.widget(
+            {
+              "autosize": true,
+              "symbol": "OANDA:XAUUSD",
+              "interval": "60",
+              "timezone": "Asia/Jakarta",
+              "theme": "dark",
+              "style": "1",
+              "locale": "id",
+              "enable_publishing": false,
+              "backgroundColor": "#0A0A0A",
+              "gridColor": "rgba(201, 168, 76, 0.05)",
+              "hide_top_toolbar": false,
+              "hide_legend": false,
+              "save_image": false,
+              "container_id": "tradingview_xauusd"
+            }
+          );
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ANALYSTS SECTION -->
+  <section id="analysts">
+    <div class="section-label">Etalase Pakar</div>
+    <h2 class="section-title">Dipandu oleh <em>Analis Terbaik</em> Indonesia</h2>
+
+    <div class="analysts-grid">
+      {% for a in analis %}
+      <div class="analyst-card">
+        <div class="analyst-avatar">
+          {% if a.foto %}
+          <img src="{{ a.foto.url }}" alt="{{ a.nama }}"
+            style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+          {% else %}
+          {{ a.nama|slice:":2"|upper }}
+          {% endif %}
+        </div>
+        <div class="analyst-badge">Verified Expert</div>
+        <div class="analyst-name">{{ a.nama }}</div>
+        <div class="analyst-role">{{ a.spesialisasi }} · {{ a.pengalaman }} Tahun</div>
+        <div class="analyst-metrics">
+          <div class="metric">
+            <div class="metric-val green">+{{ a.win_rate }}%</div>
+            <div class="metric-key">Win Rate</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">{{ a.total_sinyal }}</div>
+            <div class="metric-key">Sinyal</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val green">{{ a.profit_kumulatif }}</div>
+            <div class="metric-key">Profit Kum.</div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p style="grid-column: 1/-1; color: var(--text-muted); text-align: center;">Belum ada data analis. Tambahkan
+        melalui Admin Panel.</p>
+      {% endfor %}
+    </div>
+
+
+
+    <div class="section-divider"></div>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="section-label">Ekosistem Lengkap</div>
+      <h2 class="section-title">Semua yang Anda Butuhkan <em>dalam Satu Platform</em></h2>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🥇</div>
+          <div class="feature-title">Sinyal Emas Presisi Tinggi</div>
+          <p class="feature-desc">Dapatkan sinyal entry & exit real-time langsung dari analis senior kami. Setiap sinyal
+            dilengkapi analisis teknikal mendalam dan manajemen risiko terukur.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">Bot AI Telegram Eksklusif</div>
+          <p class="feature-desc">Asisten trading AI 24/7 yang bisa menjawab pertanyaan pasar, memberikan analisis
+            on-demand, dan mengirim alert otomatis ke ponsel Anda.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">Dashboard Nasabah VIP</div>
+          <p class="feature-desc">Portal personal untuk memantau histori sinyal, performa portofolio, dan riwayat
+            aktivitas akun Anda dengan PT Midtou Aryacom Futures.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <div class="feature-title">Legal & Terpercaya</div>
+          <p class="feature-desc">Terintegrasi dengan pialang berjangka resmi berizin OJK. Semua aktivitas transparan,
+            teraudit, dan sesuai regulasi hukum Indonesia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEGRAM BOT SECTION -->
+    <section id="bot" style="background: #0c0c0c; margin: 0; padding: 6rem 4rem;">
+      <div class="telegram-section">
+        <div>
+          <div class="section-label">Bot AI Eksklusif</div>
+          <h2 class="section-title" style="max-width: 100%;">Trading Assistant <em>24/7</em> di Telegram Anda</h2>
+          <p style="color: var(--text-muted); margin-top: 1.5rem; line-height: 1.8; font-size: 0.9rem;">
+            Bot Telegram bertenaga AI kami siap memberikan sinyal, analisis pasar, dan jawaban atas pertanyaan trading
+            Anda kapan saja — bahkan tengah malam.
+          </p>
+          <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div
+              style="display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.6); font-size: 0.85rem;">
+              <span style="color: var(--gold);">✓</span> Sinyal otomatis XAU/USD, EUR/USD, dan lebih
+            </div>
+            <div
+              style="display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.6); font-size: 0.85rem;">
+              <span style="color: var(--gold);">✓</span> Tanya analisis pasar kapan saja
+            </div>
+            <div
+              style="display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.6); font-size: 0.85rem;">
+              <span style="color: var(--gold);">✓</span> Notifikasi alert harga otomatis
+            </div>
+          </div>
+        </div>
+
+        <div class="bot-preview">
+          <div class="bot-header">
+            <div class="bot-avatar">🤖</div>
+            <div>
+              <div class="bot-name">AGS Alpha Bot</div>
+              <div class="bot-status">● Online</div>
+            </div>
+          </div>
+          <div class="chat-bubble">
+            🔔 <span class="signal-gold">SINYAL BARU — XAU/USD</span><br>
+            📈 <strong>BUY</strong> @ <span class="signal-gold">2,315.00</span><br>
+            TP1: <span class="signal-green">2,330.00</span> | TP2: <span class="signal-green">2,345.00</span><br>
+            SL: <span class="signal-red">2,305.00</span><br>
+            <small style="opacity:0.5">Risk/Reward: 1:2.5 — Confidence: 87%</small>
+          </div>
+          <div class="chat-bubble user-bubble">
+            Bagaimana analisis emas hari ini?
+          </div>
+          <div class="chat-bubble">
+            📊 <span class="signal-gold">Analisis XAU/USD — Senin</span><br>
+            Emas sedang dalam fase konsolidasi di area support kuat 2.308–2.312. Data NFP pekan lalu mendukung sentimen
+            bullish jangka menengah. Target minggu ini: <span class="signal-green">2.340–2.350</span>.
+          </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- TESTIMONIAL SECTION -->
+    <section id="testimonials">
+      <div class="section-label">Success Stories</div>
+      <h2 class="section-title">Apa Kata <em>Member Kami</em></h2>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            "Sejak bergabung dengan VIP Alpha Gold, konsistensi profit saya meningkat drastis. Sinyal yang diberikan
+            sangat presisi lengkap dengan edukasi money management."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">BW</div>
+            <div class="author-info">
+              <h4>Budi Wibowo</h4>
+              <span>Trader Jakarta</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            "Fitur Bot Telegram 24/7-nya luar biasa! Saya tidak perlu mantengin chart terus. Kalau ada setup bagus,
+            notifikasinya langsung masuk ke HP."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AM</div>
+            <div class="author-info">
+              <h4>Anita Maharani</h4>
+              <span>Ibu Rumah Tangga</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            "Awalnya ragu karena sering kena scam grup signal lain. Tapi Alpha Gold berbeda. Analisanya logis,
+            transparan, dan menggunakan platform resmi OJK."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RD</div>
+            <div class="author-info">
+              <h4>Rizky Dharma</h4>
+              <span>Karyawan Swasta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section id="register"
+      style="padding: 6rem 4rem; border-top: 1px solid var(--border); background: var(--obsidian);">
+      <div class="section-label" style="justify-content: center; margin-bottom: 1rem;">Bergabung Sekarang</div>
+      <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Formulir Pendaftaran <em
+          style="color: var(--gold-light); font-style: italic;">VIP</em></h2>
+
+      <div
+        style="max-width: 600px; margin: 0 auto; background: var(--dark-card); padding: 3rem; border: 1px solid var(--border); position: relative;">
+
+        {% if messages %}
+        <div
+          style="margin-bottom: 2rem; padding: 1rem; background: rgba(76, 175, 130, 0.1); border: 1px solid #4CAF82; color: #4CAF82; text-align: center; font-size: 0.9rem;">
+          {% for message in messages %}
+          {{ message }}
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="#register">
+          {% csrf_token %}
+
+          <div style="margin-bottom: 1.5rem;">
+            <label
+              style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px;">Nama</label>
+            <input type="text" name="nama" required
+              style="width: 100%; padding: 1rem; background: #0a0a0a; border: 1px solid var(--border); color: #fff; font-family: 'DM Sans', sans-serif; outline: none;">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label
+              style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px;">Email/No.HP</label>
+            <input type="text" name="kontak" required placeholder="Contoh: 08123456789 atau user@email.com"
+              style="width: 100%; padding: 1rem; background: #0a0a0a; border: 1px solid var(--border); color: #fff; font-family: 'DM Sans', sans-serif; outline: none;">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label
+              style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px;">Pengalaman
+              Trading</label>
+            <select name="pengalaman" required
+              style="width: 100%; padding: 1rem; background: #0a0a0a; border: 1px solid var(--border); color: #fff; font-family: 'DM Sans', sans-serif; outline: none;">
+              <option value="Pemula">Pemula (Belum pernah / Baru belajar)</option>
+              <option value="Menengah">Menengah (Sudah trading tapi belum konsisten)</option>
+              <option value="Ahli">Ahli (Sudah konsisten profit)</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 2.5rem;">
+            <label
+              style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px;">Rencana
+              Modal Trading (USD)</label>
+            <input type="text" name="modal" required placeholder="Contoh: $1000"
+              style="width: 100%; padding: 1rem; background: #0a0a0a; border: 1px solid var(--border); color: #fff; font-family: 'DM Sans', sans-serif; outline: none;">
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; text-align: center; padding: 1.2rem;">Kirim
+            Permohonan Akses VIP</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="logo-text"
+        style="font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 2px; font-size: 0.85rem;">
+        ALPHA GOLD SOCIETY
+      </div>
+      <p style="color: rgba(255,255,255,0.2); font-size: 0.7rem; text-align: center;">
+        © 2025 Alpha Gold Society. All rights reserved.
+      </p>
+      <div class="footer-legal">
+        Layanan ini bekerja sama dengan PT Midtou Aryacom Futures, pialang berjangka berizin dan diawasi OJK.
+        Trading
+        mengandung risiko. Kinerja masa lalu bukan jaminan hasil di masa depan.
+      </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-notification" class="toast-notification">
+      <div class="toast-icon">🛎️</div>
+      <div class="toast-content">
+        <strong>Member Baru Bergabung!</strong>
+        <p>Seseorang dari Jakarta baru saja mendaftar VIP.</p>
+      </div>
+    </div>
+
+    <!-- THEME TOGGLE & TOAST SCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const toggle = document.getElementById("theme-toggle");
+        if (toggle) {
+          toggle.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.body.classList.toggle("light-mode");
+          });
+        }
+
+        // Tampilkan toast setelah 2 detik
+        setTimeout(() => {
+          const toast = document.getElementById("toast-notification");
+          if (toast) {
+            toast.classList.add("show");
+            // Sembunyikan toast setelah 5 detik
+            setTimeout(() => {
+              toast.classList.remove("show");
+            }, 5000);
+          }
+        }, 2000);
+      });
+    </script>
+</body>
+
+</html>
